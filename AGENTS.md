@@ -61,6 +61,10 @@ designs = [json.loads(l) for l in open("data/designs.jsonl")]
 hits = [d for d in designs if d["type"] == "image" and "Cards" in d["tags"] and d["section"] == "Sites"]
 ```
 
+## Design pipeline (app-studio)
+
+`.claude/skills/app-studio/` is a design-to-build skill that uses this catalogue as its reference library. `scripts/find-refs.mjs` in it wraps the recipes above (`designs`, `screens`, `apps` modes, `--copy <dir>` saves files plus a `CREDITS.md`). See [its catalogue guide](.claude/skills/app-studio/references/00-catalogue.md).
+
 ## Attribution
 
 None of the work here belongs to this repo. When you use or cite a design, credit `creator.name` and link `source_url` (or `creator.url`). App screens belong to the company that makes the app.

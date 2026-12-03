@@ -44,6 +44,17 @@ The repo is built to be searched by agents (Claude Code, Cursor, Codex, ChatGPT 
 
 Example: ask your agent to *"find dark-mode fintech dashboards in ui-catalogue and show me the posters"*. It reads AGENTS.md, filters `data/designs.jsonl` and opens only the matching images.
 
+### Design with app-studio
+
+This fork bundles [app-studio](.claude/skills/app-studio/SKILL.md) by Federico Vietti ([@effe-exe](https://github.com/effe-exe/app-studio), CC BY 4.0), a brief-to-shipped-build design pipeline for Claude Code, wired to this catalogue. Open the repo in Claude Code and run `/app-studio`, or point a global install at a clone with `UI_CATALOGUE=/path/to/ui-catalogue`. Every phase pulls credited references from here: full competitor flows for research, a mood board for the art direction, component and motion references for the build. The finder works on its own too:
+
+```bash
+node .claude/skills/app-studio/scripts/find-refs.mjs screens checkout --app airbnb --copy refs/airbnb
+node .claude/skills/app-studio/scripts/find-refs.mjs designs --tag Fintech --tag "Dark mode" --limit 20
+```
+
+It downloads any media a slim clone left out and writes a `CREDITS.md` next to what it saves.
+
 ### Local gallery
 
 ```bash
