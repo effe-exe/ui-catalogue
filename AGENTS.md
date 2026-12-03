@@ -61,9 +61,9 @@ designs = [json.loads(l) for l in open("data/designs.jsonl")]
 hits = [d for d in designs if d["type"] == "image" and "Cards" in d["tags"] and d["section"] == "Sites"]
 ```
 
-## Design pipeline (app-studio)
+## Design pipeline (Ghost Studio)
 
-`.claude/skills/app-studio/` is a design-to-build skill that uses this catalogue as its reference library. `scripts/find-refs.mjs` in it wraps the recipes above (`designs`, `screens`, `apps` modes, `--copy <dir>` saves files plus a `CREDITS.md`). See [its catalogue guide](.claude/skills/app-studio/references/00-catalogue.md).
+`.claude/skills/ghost/` ([Ghost Studio](https://github.com/effe-exe/ghost-studio)) is a design-to-build skill that uses this catalogue as its reference library. `scripts/find-refs.mjs` in it wraps the recipes above (`designs`, `screens`, `apps` modes, `--copy <dir>` saves files plus a `CREDITS.md`). See [its catalogue guide](.claude/skills/ghost/references/00-catalogue.md).
 
 ## Attribution
 
